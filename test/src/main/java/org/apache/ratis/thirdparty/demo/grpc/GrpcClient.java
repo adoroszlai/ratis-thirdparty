@@ -28,7 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * gRPC Demo client with shaded ratis thirdparty jar.
+ * gRPC demo client with shaded ratis thirdparty jar.
  */
 public class GrpcClient {
   private static final Logger LOG = LoggerFactory.getLogger(GrpcClient.class);
