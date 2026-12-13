@@ -28,7 +28,7 @@ cd "$DIR/../.." || exit 1
 ./mvnw --batch-mode --show-version clean verify \
   -Papache-release -Dgpg.skip -Prelease \
   -Ptest -Dtest=void -Dsurefire.failIfNoSpecifiedTests=false \
-  ${BUILD_ARGS:-} "$@"
+  "$@"
 
 # exercise some checks on limited modules to get more dependencies
 dev-support/checks/repro.sh -pl :ratis-thirdparty "$@" || true
