@@ -45,3 +45,11 @@ jobs:
     needs: retry3
     if: needs.retry3.outputs.result == 'failure'
     uses: $/.github/workflows/populate-cache.yaml
+
+  stop:
+    needs: retry4
+    if: needs.retry4.outputs.result == 'failure'
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    steps:
+      - run: exit 1
