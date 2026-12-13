@@ -28,7 +28,7 @@
   <artifactId>ratis-thirdparty</artifactId>
   <groupId>org.apache.ratis</groupId>
   <version>2.0.0-SNAPSHOT</version>
-  <name>Apache Ratis Thirdparty</name>
+  <name>Apache Ratis Third-party</name>
   <packaging>pom</packaging>
   <description>Third-party dependencies for Apache Ratis</description>
   <url>https://ratis.apache.org/</url>
