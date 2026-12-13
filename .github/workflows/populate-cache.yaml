@@ -37,6 +37,11 @@ env:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        attempt: [ 1, 2, 3, 4, 5 ]
+      fail-fast: false
+      max-parallel: 1
     steps:
       - name: Checkout project
         uses: actions/checkout@v7
@@ -75,5 +80,5 @@ jobs:
           retention-days: 90
 
       - name: List repo contents
-        if: always()
+        if: steps.restore-cache.outputs.cache-hit != 'true'
         run: find ~/.m2 -type f | sort | xargs ls -lh
