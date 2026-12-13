@@ -34,6 +34,7 @@ on:
       - '!.github/actions/setup-java-with-cache/**'
       - '!.github/workflows/ci.yaml'
       - '!.github/workflows/populate-cache.yaml'
+      - '!.github/workflows/retry-cache.yaml'
       - '!.github/workflows/reusable-check.yaml'
       - '!.github/workflows/reusable-ci.yaml'
   pull_request:
