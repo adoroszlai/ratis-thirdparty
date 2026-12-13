@@ -28,20 +28,20 @@ jobs:
 
   retry1:
     needs: retry0
-    if: needs.retry0.result == 'failure'
+    if: failure() && needs.retry0.result == 'failure'
     uses: $/.github/workflows/populate-cache.yaml
 
   retry2:
     needs: retry1
-    if: needs.retry1.result == 'failure'
+    if: failure() && needs.retry1.result == 'failure'
     uses: $/.github/workflows/populate-cache.yaml
 
   retry3:
     needs: retry2
-    if: needs.retry2.result == 'failure'
+    if: failure() && needs.retry2.result == 'failure'
     uses: $/.github/workflows/populate-cache.yaml
 
   retry4:
     needs: retry3
-    if: needs.retry3.result == 'failure'
+    if: failure() && needs.retry3.result == 'failure'
     uses: $/.github/workflows/populate-cache.yaml
