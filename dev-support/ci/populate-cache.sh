@@ -21,6 +21,10 @@ set -e -u -o pipefail
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 cd "$DIR/../.." || exit 1
 
+if [[ $RANDOM -gt 10000 ]]; then
+  exit 1
+fi
+
 # fetch plugins, even if not part of normal build
 ./mvnw --batch-mode --show-version -Dsilent=true dependency:resolve-plugins versions:help "$@"
 
