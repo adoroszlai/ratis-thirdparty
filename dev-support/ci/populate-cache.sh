@@ -21,7 +21,7 @@ set -e -u -o pipefail
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 cd "$DIR/../.." || exit 1
 
-if [[ $RANDOM -gt 1000 ]]; then
+if [[ $RANDOM -gt 5000 ]]; then
   exit 1
 fi
 
