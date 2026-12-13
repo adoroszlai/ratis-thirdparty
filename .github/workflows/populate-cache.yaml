@@ -68,7 +68,7 @@ jobs:
 
       - name: Save cache for Maven dependencies
         id: save
-        if: steps.restore-cache.outputs.restored != 'true' && steps.fetch.result == 'success'
+        if: steps.restore-cache.outputs.restored != 'true' && steps.fetch.outcome == 'success'
         uses: apache/infrastructure-actions/stash/save@save/v1
         with:
           path: ~/.m2/repository
@@ -76,7 +76,7 @@ jobs:
           retention-days: 90
 
       - name: Save cache with generic name
-        if: steps.restore-cache.outputs.restored != 'true' && steps.fetch.result == 'success' && github.ref_name == 'master'
+        if: steps.restore-cache.outputs.restored != 'true' && steps.fetch.outcome == 'success' && github.ref_name == 'master'
         uses: apache/infrastructure-actions/stash/save@save/v1
         with:
           path: ~/.m2/repository
@@ -94,4 +94,4 @@ jobs:
           fi
         env:
           restored: ${{ steps.restore-cache.outputs.restored == 'true' }}
-          saved: ${{ steps.save.result == 'success' }}
+          saved: ${{ steps.save.outcome == 'success' }}
